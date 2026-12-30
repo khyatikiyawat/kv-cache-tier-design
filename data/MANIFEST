@@ -1,0 +1,11 @@
+# sha256 of the trace files behind the released results (paths under data/raw/).
+# scripts/fetch_traces.sh downloads and checks them. The raw_traces entry is one digest over the
+# sorted sha256 list of its 94 session_*.jsonl files (80 contain LLM calls).
+3d74974cebb7bccb69b1ca6ea210a44d9a3033443c0271ed015327284dea1aff  bailian/qwen_coder_blksz_16.jsonl
+41ac36d9d1b54d084eeb6b05e9d142ba9d02f8bf79cfc9fff418d8ab7cdee906  bailian/qwen_thinking_blksz_16.jsonl
+07cedc9ed8aff301994ac68ed4aede8123b7603673575eeba9dd677de663db17  bailian/qwen_traceA_blksz_16.jsonl
+68e3f98e2d601d60d0abf4b89bc8a3654372abab7b1cde6373a13d0054379d59  bailian/qwen_traceB_blksz_16.jsonl
+b8cbb061a85206d729d91cdc2981f43c9e0d99209dce588d3af5f7934408b9df  mooncake/conversation_trace.jsonl
+bd070915a98fc0ed264d7cfef2ce746002eb3076a695ec31ba2674c0111ec131  mooncake/synthetic_trace.jsonl
+48a2db1a13d3bc05e6330140c64f604ba366df20d3c9e128b5c35a01c1fa5f71  mooncake/toolagent_trace.jsonl
+a2812abbee9bc5c99dabfc7baa7ddc7a7b6a9ebdd7fbca9b70b379ebd5230d6a  cachewise-coding-traces/raw_traces

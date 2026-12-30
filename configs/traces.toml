@@ -1,0 +1,59 @@
+# One table per trace, in Table I order. `path` is relative to data/raw/.
+# family selects the adapter in kvcache.traces; clock is "global" (one wall clock for
+# the whole trace) or "per_session" (only per-session elapsed time is meaningful).
+
+[coding_agent]
+label = "Coding-agent"
+family = "coding_agent"
+path = "cachewise-coding-traces/raw_traces"
+block_tokens = 512
+clock = "per_session"
+
+[mc_conversation]
+label = "MC conversation"
+family = "mooncake"
+path = "mooncake/conversation_trace.jsonl"
+block_tokens = 512
+clock = "global"
+
+[mc_synthetic]
+label = "MC synthetic"
+family = "mooncake"
+path = "mooncake/synthetic_trace.jsonl"
+block_tokens = 512
+clock = "global"
+
+[mc_toolagent]
+label = "MC toolagent"
+family = "mooncake"
+path = "mooncake/toolagent_trace.jsonl"
+block_tokens = 512
+clock = "global"
+
+[bl_coder]
+label = "BL coder"
+family = "bailian"
+path = "bailian/qwen_coder_blksz_16.jsonl"
+block_tokens = 16
+clock = "global"
+
+[bl_thinking]
+label = "BL thinking"
+family = "bailian"
+path = "bailian/qwen_thinking_blksz_16.jsonl"
+block_tokens = 16
+clock = "global"
+
+[bl_traceA]
+label = "BL traceA"
+family = "bailian"
+path = "bailian/qwen_traceA_blksz_16.jsonl"
+block_tokens = 16
+clock = "global"
+
+[bl_traceB]
+label = "BL traceB"
+family = "bailian"
+path = "bailian/qwen_traceB_blksz_16.jsonl"
+block_tokens = 16
+clock = "global"

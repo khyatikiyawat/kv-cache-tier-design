@@ -1,0 +1,10 @@
+# Qwen2.5-14B-Instruct-1M in BF16 (paper Sec. II, "Baseline Model and Hardware").
+# KV bytes/token = 2 (K,V) x dtype_bytes x layers x kv_heads x head_dim
+#                = 2 x 2 x 48 x 8 x 128 = 196,608 B = 192 KiB.
+name = "Qwen2.5-14B-Instruct-1M"
+params_b = 14.0
+layers = 48
+kv_heads = 8
+head_dim = 128
+dtype_bytes = 2
+weights_gib = 28.0

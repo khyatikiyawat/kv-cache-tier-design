@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kv-cache-tier-design"
+version = "1.0.0"
+description = "Experiments and figures for Trace-Driven Analysis for KV Cache Tier Design"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["numpy", "matplotlib"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

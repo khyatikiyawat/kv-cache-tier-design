@@ -1,0 +1,18 @@
+# One 80 GB H100, TP=1, a second KV tier reached over PCIe 5.0 x16 (paper Sec. II).
+# Capacities in GiB, bandwidths in GB/s (10^9 B/s), latencies in seconds.
+name = "H100 80GB + PCIe 5.0 x16 host tier"
+hbm_gib = 80.0
+activations_gib = 8.0
+
+# Prefill roofline of the linear layers: peak_tflops x mfu / (2 x params) = 14,129 tok/s.
+# The paper rounds this to 14,000 tok/s; prefill_tok_s overrides the roofline when set.
+peak_tflops = 989.0
+mfu = 0.40
+prefill_tok_s = 14000.0
+
+# The tier below HBM. bw_gbs is what reaches the GPU (55 GB/s effective PCIe 5.0 x16);
+# lat_s is charged once per request that fetches from the tier (Eq. 1).
+[tier]
+name = "host DRAM over PCIe 5.0 x16"
+bw_gbs = 55.0
+lat_s = 2.1e-6
