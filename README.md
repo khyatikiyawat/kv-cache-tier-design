@@ -3,12 +3,16 @@
 Khyati Kiyawat, Gongjin Sun, Caroline Kahn, and Kevin Skadron.
 Accepted at IEEE Computer Architecture Letters.
 
-This repository regenerates Table I, Figures 1-3 and the supporting analyses of Sections III-V.
-It replays 8 public LLM serving traces through a block-level KV cache simulator and prices the
-result with an analytical model of time to first token (TTFT), to ask how much capacity a KV
-cache tier below HBM needs and whether added capacity or added bandwidth lowers TTFT more. It
-covers trace replay and analytical TTFT only. The paper's separate validation against vLLM on
-H100 hardware is not included.
+LLM servers keep the KV cache of earlier requests so that later requests can skip recomputing the
+context they share. These caches outgrow GPU memory and spill into a slower tier such as host DRAM,
+CXL memory or flash. This paper asks what that tier needs more: capacity or bandwidth. It replays 8
+public serving traces, 7 of which reuse more KV than fits in GPU memory. On those 7, doubling the
+tier's capacity lowers time to first token (TTFT) 4.0-6.2x more than doubling its bandwidth, and
+LRU eviction needs 3-77x the capacity of an oracle to capture all the reuse.
+
+This repository has the trace-driven cache simulator, the analytical TTFT model and the scripts
+behind Table I, Figures 1-3 and Sections III-V. The paper's validation against vLLM on H100
+hardware is not included.
 
 ## Setup
 
@@ -55,9 +59,9 @@ it out.
 
 The bar is the best of LFU (`lfu`), session-scoped LFU (`session_lfu`) and 2Q (`twoq`) on each
 trace. Session-scoped LFU evicts the least frequently used block of the least recently active
-session. It gives the bar on Coding-agent and BL thinking, where plain LFU does much worse (hit rates of 0.02
-and 0.04). `fig1_hit_at_budget.csv` lists every policy, and its `best_online_policy` column names
-the one plotted. `session_lfu` is blank for the three Mooncake traces, which record no sessions.
+session. It gives the bar on Coding-agent and BL thinking, where plain LFU does much worse (hit
+rates of 0.02 and 0.04). `fig1_hit_at_budget.csv` lists every policy, and its `best_online_policy`
+column names the one plotted. `session_lfu` is blank for the three Mooncake traces, which record no sessions.
 
 ## Traces
 
